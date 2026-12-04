@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061b4b">
+<title>Gyan Sansar | ज्ञानको संसार</title>
+<style>
+:root{
+  --navy:#061b4b;--navy2:#0b2b69;--blue:#0878ee;--gold:#ffd51b;
+  --ink:#09245b;--paper:#f7fbff;--card:#ffffff;--muted:#385078;
+  --line:rgba(255,255,255,.28);--shadow:0 12px 30px rgba(0,22,75,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans Devanagari","Mangal",system-ui,sans-serif;background:var(--paper);color:var(--ink);transition:background .25s,color .25s}
+body[data-theme="dark"]{--paper:#081326;--card:#14243d;--ink:#edf4ff;--muted:#c0cee6}
+body[data-theme="ocean"]{--paper:#e7f8ff;--card:#fff;--ink:#06466b;--navy:#003b59;--navy2:#075a7b;--blue:#00a7c7}
+body[data-theme="forest"]{--paper:#edf8ee;--card:#fff;--ink:#174b2b;--navy:#073d27;--navy2:#12613b;--blue:#16834c}
+body[data-theme="purple"]{--paper:#f5efff;--card:#fff;--ink:#43206f;--navy:#29104e;--navy2:#52258b;--blue:#8446d8}
+body[data-theme="pink"]{--paper:#fff0f6;--card:#fff;--ink:#6e2348;--navy:#4b1234;--navy2:#86285d;--blue:#d63384}
+body[data-theme="rose"]{--paper:#fff1ef;--card:#fff;--ink:#702b2b;--navy:#4e1720;--navy2:#8c2937;--blue:#d64a5b}
+body[data-theme="sepia"]{--paper:#f4ead8;--card:#fff8eb;--ink:#594128;--navy:#3e2b19;--navy2:#73502c;--blue:#a56a2a}
+body[data-theme="sky"]{--paper:#edf8ff;--card:#fff;--ink:#16446b;--navy:#082b57;--navy2:#1268a7;--blue:#1598e8}
+body[data-theme="mint"]{--paper:#eafff7;--card:#fff;--ink:#155a4b;--navy:#063c35;--navy2:#087b68;--blue:#10a88b}
+body[data-theme="sunset"]{--paper:#fff3e8;--card:#fff;--ink:#713d21;--navy:#51200e;--navy2:#a34b1b;--blue:#ed7b20}
+body[data-theme="slate"]{--paper:#eef1f6;--card:#fff;--ink:#28384f;--navy:#18283e;--navy2:#344e70;--blue:#527cae}
+body[data-theme="lime"]{--paper:#f6ffe7;--card:#fff;--ink:#3b5414;--navy:#233b0b;--navy2:#4d7412;--blue:#78a91d}
+body[data-theme="cherry"]{--paper:#fff0f2;--card:#fff;--ink:#641c32;--navy:#410d25;--navy2:#861b40;--blue:#c92755}
+body[data-theme="royal"]{--paper:#edf0ff;--card:#fff;--ink:#202d72;--navy:#101747;--navy2:#283b91;--blue:#536be8}
+body[data-theme="contrast"]{--paper:#fff;--card:#fff;--ink:#000;--navy:#000;--navy2:#222;--blue:#0057ff}
+header{background:linear-gradient(110deg,var(--navy),var(--navy2));color:white;position:sticky;top:0;z-index:20;box-shadow:0 5px 18px #00143c55}
+.nav{max-width:1600px;margin:auto;min-height:88px;padding:10px 3%;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;min-width:280px;color:white;text-decoration:none}
+.logo{width:76px;height:68px;flex:none}
+.brand h1{font-size:clamp(22px,2.4vw,36px);line-height:1;margin:0;font-weight:900;letter-spacing:-1px}
+.brand h1 span{color:var(--gold)}
+.brand small{display:block;text-align:center;font-size:14px;font-weight:700;margin-top:5px}
+.navlinks{display:flex;align-items:center;justify-content:center;gap:8px;flex:1}
+.navlinks a,.github{color:white;text-decoration:none;font-weight:750;white-space:nowrap;padding:11px 13px;border-radius:28px}
+.navlinks a:hover,.navlinks a.active{background:#0878ee}
+.search{display:flex;align-items:center;border:1px solid #92b6ff88;border-radius:28px;padding:8px 14px;min-width:180px}
+.search input{width:100%;background:transparent;border:0;outline:0;color:white;font:inherit;min-width:0}
+.search input::placeholder{color:#d3e2ff}
+.search button{background:none;border:0;color:white;font-size:20px;cursor:pointer}
+.github{border:1px solid #92b6ff88}
+.menu{display:none;background:transparent;color:white;border:0;font-size:26px}
+.hero{min-height:400px;position:relative;overflow:hidden;color:white;background:linear-gradient(90deg,#043a8ac9,#0c65c9a8),url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85") center/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,24,75,.42),transparent 60%,rgba(0,25,76,.18));pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:1500px;margin:auto;min-height:400px;padding:32px 4%;display:grid;grid-template-columns: minmax(180px, .8fr) minmax(420px,1.6fr) minmax(150px,.7fr);align-items:center;gap:18px}
+.student{align-self:end;max-height:360px;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 12px #001b4c66)}
+.hero-center{text-align:center;text-shadow:0 3px 8px #00143c66}
+.hero-logo{width:125px;height:110px;display:block;margin:0 auto 2px}
+.hero-center h2{font-size:clamp(42px,6vw,86px);line-height:1;margin:0;font-weight:950;letter-spacing:-3px}
+.hero-center h2 span{color:#ffdf18}
+.hero-center .tagline{font-size:clamp(18px,2.2vw,30px);font-weight:900;margin:16px 0 10px}
+.hero-center .motto{display:inline-block;background:#062d70df;border:2px solid #bde3ff;border-radius:30px;padding:8px 25px;font-size:clamp(15px,1.7vw,24px);font-weight:800}
+.pills{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+.pills span{padding:7px 16px;border-radius:24px;font-weight:850;background:#078d45}
+.pills span:nth-child(2){background:#0876dc}.pills span:nth-child(3){background:#a400a7}.pills span:nth-child(4){background:#d97700}
+.nepal{align-self:center;text-align:center;font-size:clamp(18px,2.2vw,29px);font-weight:900;text-shadow:0 3px 5px #00143c}
+.flag{font-size:100px;line-height:1;filter:drop-shadow(0 6px 5px #00143c55)}
+.categories{max-width:1600px;margin:-3px auto 0;padding:0 1.5% 18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative;z-index:2}
+.category{--accent:#0878ee;--soft:#dff0ff;background:linear-gradient(155deg,var(--soft),var(--card));border:3px solid var(--accent);border-radius:28px;padding:14px 13px 16px;text-align:center;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;min-height:395px}
+.category:nth-child(2){--accent:#13a34a;--soft:#dff9e8}
+.category:nth-child(3){--accent:#7939d5;--soft:#efe4ff}
+.category:nth-child(4){--accent:#e47c13;--soft:#fff0d7}
+.category:nth-child(5){--accent:#00a98c;--soft:#d8fff4}
+.cat-icon{height:135px;width:135px;max-width:100%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff 0 40%,var(--accent) 42% 100%);font-size:75px;margin:0 auto 10px;box-shadow:0 5px 12px #001b4c25}
+.category h3{background:var(--accent);color:white;border-radius:17px;padding:12px 8px;margin:0;width:100%;font-size:clamp(15px,1.45vw,22px);line-height:1.45;min-height:76px;display:grid;place-items:center}
+.category p{font-weight:750;font-size:15px;line-height:1.6;margin:13px 0;flex:1}
+.study{display:inline-block;text-decoration:none;background:var(--accent);color:white;border-radius:28px;padding:10px 20px;font-weight:850;box-shadow:0 4px 8px #001b4c2e}
+.study:hover{filter:brightness(1.12);transform:translateY(-2px)}
+footer{background:linear-gradient(100deg,var(--navy),var(--navy2));color:white;padding:17px 3%;display:flex;justify-content:space-around;align-items:center;gap:15px;flex-wrap:wrap;font-weight:750}
+footer span{display:flex;align-items:center;gap:10px}
+footer .sep{height:34px;width:1px;background:#ffffff80}
+.theme-control{position:relative;flex:none;margin-left:auto}
+.theme-toggle{border:1px solid #a9c7ff88;background:#ffffff12;color:#fff;border-radius:24px;padding:10px 14px;font:700 13px inherit;white-space:nowrap;cursor:pointer}
+.theme-toggle:hover,.theme-toggle[aria-expanded="true"]{background:#0878ee;border-color:#b9d7ff}
+.theme-menu{position:absolute;right:0;top:calc(100% + 10px);width:245px;padding:13px;background:#071b43;border:1px solid #91b7ff66;border-radius:15px;box-shadow:0 12px 30px #00102f66;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;z-index:50}
+.theme-menu[hidden]{display:none}
+.theme-menu strong{grid-column:1/-1;color:#fff;font-size:13px}
+.theme-choice{width:27px;height:27px;border-radius:50%;border:2px solid #ffffffa8;cursor:pointer;position:relative;box-shadow:0 2px 5px #0005;transition:transform .18s,border .18s}
+.theme-choice:hover{transform:scale(1.18)}
+.theme-choice[aria-pressed="true"]{outline:2px solid #fff;outline-offset:3px;transform:scale(1.12)}
+.theme-choice::after{content:attr(title);position:absolute;top:31px;left:50%;transform:translateX(-50%);background:#071b43;color:#fff;font-size:10px;padding:3px 6px;border-radius:5px;white-space:nowrap;opacity:0;pointer-events:none;z-index:60}
+.theme-choice:hover::after{opacity:1}
+@media(max-width:760px){.theme-control{margin-left:auto}.theme-toggle{padding:8px 10px;font-size:12px}.theme-menu{right:0;width:225px}.theme-choice{width:25px;height:25px}}
+@media(max-width:1100px){.nav{gap:10px}.brand{min-width:220px}.brand h1{font-size:25px}.navlinks a{padding:9px;font-size:14px}.search{min-width:140px}.hero-inner{grid-template-columns: .6fr 1.8fr .5fr}.student{max-height:290px}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.nav{min-height:74px;justify-content:space-between}.brand{min-width:0}.logo{width:58px;height:54px}.brand h1{font-size:23px}.brand small{font-size:11px}.menu{display:block}.navlinks{display:none;position:absolute;top:74px;left:0;right:0;background:var(--navy);padding:12px;flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks a{text-align:center}.search{display:none}.github{display:none}.hero-inner{grid-template-columns:1fr;min-height:370px;padding:25px 15px}.student{display:none}.nepal{display:none}.hero-center h2{font-size:49px}.hero-logo{width:90px;height:80px}.categories{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 10px 15px;gap:9px}.category{min-height:350px;padding:10px;border-radius:20px}.cat-icon{height:105px;width:105px;font-size:58px}.category h3{font-size:15px;min-height:68px}.category p{font-size:13px}.study{font-size:13px;padding:9px 12px}footer{font-size:13px}.theme-panel{right:10px;bottom:10px;width:185px}}
+@media(max-width:420px){.categories{grid-template-columns:1fr}.category{min-height:320px}.cat-icon{height:115px;width:115px}.hero-center h2{font-size:42px}.pills span{font-size:12px;padding:6px 10px}}
+</style>
+</head>
+<body data-theme="classic">
+<header>
+  <nav class="nav">
+    <a class="brand" href="#" aria-label="Gyan Sansar Home">
+      <svg class="logo" viewBox="0 0 120 100" role="img" aria-label="Gyan Sansar logo">
+        <defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#78c8ff"/></linearGradient></defs>
+        <path d="M22 57 Q60 37 98 57 L94 87 Q60 70 26 87Z" fill="#f7fbff" stroke="#e8b927" stroke-width="3"/>
+        <path d="M60 14 L60 66 M60 14 L15 30 L60 47 L105 30Z" fill="#06458f" stroke="white" stroke-width="2"/>
+        <circle cx="60" cy="49" r="20" fill="#21a6dc" stroke="#f5d13c" stroke-width="3"/>
+        <path d="M42 48 Q58 38 77 49 M60 30 Q48 49 60 68 M60 30 Q72 49 60 68" fill="none" stroke="#70d36e" stroke-width="3"/>
+        <path d="M13 60 Q35 46 58 62 Q80 46 107 60 L100 91 Q79 78 60 91 Q38 78 20 91Z" fill="url(#g)" stroke="#fff" stroke-width="3"/>
+        <path d="M60 63V91" stroke="#0a3475" stroke-width="3"/>
+        <path d="M22 15 L28 4 L34 16 M86 16 L92 4 L98 15" stroke="#ffd22b" stroke-width="4" fill="none"/>
+      </svg>
+      <div><h1>Gyan <span>Sansar</span></h1><small>सिकौँ • बुझौँ • अघि बढौँ</small></div>
+    </a>
+    <button class="menu" aria-label="मेनु खोल्नुहोस्" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+    <div class="navlinks">
+      <a class="active" href="#">⌂ गृहपृष्ठ</a><a href="#categories">◉ विषयहरू⌄</a><a href="#about">♙ हाम्रो बारेमा</a><a href="#support">♥ सहयोग</a><a href="#contact">☎ सम्पर्क</a>
+    </div>
+    <form class="search" onsubmit="event.preventDefault();searchTopics()"><input id="searchInput" placeholder="खोज्नुहोस्..." aria-label="खोज्नुहोस्"><button aria-label="खोज">⌕</button></form>
+    <a class="github" href="https://github.com/" target="_blank" rel="noopener">◉ GitHub</a>
+    <div class="theme-control">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-expanded="false" aria-controls="themeMenu">🎨 Theme परिवर्तन ▾</button>
+      <div class="theme-menu" id="themeMenu" aria-label="Theme छान्नुहोस्" hidden>
+        <strong>आफ्नो मनपर्ने Theme छान्नुहोस्</strong>
+    <strong>🎨 THEME:</strong>
+    <button class="theme-choice" type="button" data-theme="classic" title="Classic Blue" aria-label="Classic Blue" aria-pressed="true" style="background:linear-gradient(135deg,#061b4b 50%,#0878ee 50%)"></button>
+    <button class="theme-choice" type="button" data-theme="dark" title="Dark" aria-label="Dark" aria-pressed="false" style="background:#101827"></button>
+    <button class="theme-choice" type="button" data-theme="ocean" title="Ocean" aria-label="Ocean" aria-pressed="false" style="background:#00a7c7"></button>
+    <button class="theme-choice" type="button" data-theme="forest" title="Forest" aria-label="Forest" aria-pressed="false" style="background:#16834c"></button>
+    <button class="theme-choice" type="button" data-theme="purple" title="Purple" aria-label="Purple" aria-pressed="false" style="background:#8446d8"></button>
+    <button class="theme-choice" type="button" data-theme="pink" title="Pink" aria-label="Pink" aria-pressed="false" style="background:#d63384"></button>
+    <button class="theme-choice" type="button" data-theme="rose" title="Rose" aria-label="Rose" aria-pressed="false" style="background:#d64a5b"></button>
+    <button class="theme-choice" type="button" data-theme="sepia" title="Sepia" aria-label="Sepia" aria-pressed="false" style="background:#a56a2a"></button>
+    <button class="theme-choice" type="button" data-theme="sky" title="Sky Blue" aria-label="Sky Blue" aria-pressed="false" style="background:#1598e8"></button>
+    <button class="theme-choice" type="button" data-theme="mint" title="Mint" aria-label="Mint" aria-pressed="false" style="background:#10a88b"></button>
+    <button class="theme-choice" type="button" data-theme="sunset" title="Sunset" aria-label="Sunset" aria-pressed="false" style="background:#ed7b20"></button>
+    <button class="theme-choice" type="button" data-theme="slate" title="Slate" aria-label="Slate" aria-pressed="false" style="background:#527cae"></button>
+    <button class="theme-choice" type="button" data-theme="lime" title="Lime" aria-label="Lime" aria-pressed="false" style="background:#78a91d"></button>
+    <button class="theme-choice" type="button" data-theme="cherry" title="Cherry" aria-label="Cherry" aria-pressed="false" style="background:#c92755"></button>
+    <button class="theme-choice" type="button" data-theme="royal" title="Royal" aria-label="Royal" aria-pressed="false" style="background:#536be8"></button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <img class="student" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=650&q=85" alt="पढ्दै गरेको विद्यार्थी">
+    <div class="hero-center">
+      <svg class="hero-logo" viewBox="0 0 120 100" aria-label="Gyan Sansar पुस्तक र पृथ्वी लोगो">
+        <path d="M15 60 Q37 42 59 60 Q82 42 105 60 L99 88 Q79 75 60 88 Q39 75 20 88Z" fill="#fff" stroke="#ffd52a" stroke-width="3"/>
+        <circle cx="60" cy="39" r="23" fill="#16a6dc" stroke="#fff" stroke-width="3"/>
+        <path d="M40 37 Q60 25 80 39 M60 17 Q45 39 60 61 M60 17 Q75 39 60 61" fill="none" stroke="#69d76d" stroke-width="4"/>
+        <path d="M60 4 L15 18 L60 35 L105 18Z" fill="#06235c" stroke="#fff" stroke-width="2"/>
+        <path d="M60 4V35" stroke="#fff" stroke-width="2"/>
+        <path d="M60 62V88" stroke="#092d70" stroke-width="3"/>
+      </svg>
+      <h2>Gyan <span>Sansar</span></h2>
+      <div class="tagline">“ज्ञानको संसार, सबैका लागि”</div>
+      <div class="motto">सीखौँ, बुझौँ र सफल भविष्य निर्माण गरौँ</div>
+      <div class="pills"><span>✓ शिक्षा</span><span>✓ ज्ञान</span><span>✓ सीप</span><span>✓ सफलता</span></div>
+    </div>
+    <div class="nepal"><div class="flag">🇳🇵</div>शिक्षा नै<br>समृद्धिको आधार हो !</div>
+  </div>
+</section>
+
+<main id="categories" class="categories">
+  <article class="category" data-search="विद्यालय आधारभूत शिक्षा school education">
+    <div class="cat-icon">🏫</div><h3>१. विद्यालय तथा<br>आधारभूत शिक्षा</h3>
+    <p>गुणस्तरीय शिक्षा, उज्ज्वल भविष्यको आधार ।</p><a class="study" href="#">अध्ययन गर्नुहोस् →</a>
+  </article>
+  <article class="category" data-search="विज्ञान प्रविधि science technology">
+    <div class="cat-icon">🔬</div><h3>२. विज्ञान तथा<br>प्रविधि</h3>
+    <p>विज्ञानको ज्ञान, समृद्धिको पहिचान ।</p><a class="study" href="#">अध्ययन गर्नुहोस् →</a>
+  </article>
+  <article class="category" data-search="कम्प्युटर डिजिटल सीप computer digital skills">
+    <div class="cat-icon">💻</div><h3>३. कम्प्युटर तथा<br>डिजिटल सीप</h3>
+    <p>डिजिटल सीप सिकौँ, भविष्य बनाऔँ ।</p><a class="study" href="#">अध्ययन गर्नुहोस् →</a>
+  </article>
+  <article class="category" data-search="सामान्य ज्ञान समाज general knowledge society">
+    <div class="cat-icon">🌍</div><h3>४. सामान्य ज्ञान<br>तथा समाज</h3>
+    <p>ज्ञान र समझदारीले बनाउँछ सफल समाज ।</p><a class="study" href="#">अध्ययन गर्नुहोस् →</a>
+  </article>
+  <article class="category" data-search="जीवनोपयोगी व्यावहारिक ज्ञान life practical skills">
+    <div class="cat-icon">🚀</div><h3>५. जीवनोपयोगी तथा<br>व्यावहारिक ज्ञान</h3>
+    <p>सीप सिकौँ, जीवनमा सफल बनौँ ।</p><a class="study" href="#">अध्ययन गर्नुहोस् →</a>
+  </article>
+</main>
+
+<footer id="about">
+  <span>🏆 ज्ञानको लागि, सधैँ अघि बढौँ</span><i class="sep"></i>
+  <span>🌱 सकारात्मक सोच, उज्ज्वल भविष्य</span><i class="sep"></i>
+  <span id="support">❤️ शिक्षा सबैको अधिकार</span><i class="sep"></i>
+  <span id="contact">© 2026 Gyan Sansar | Made with ❤️ for Learners</span><span>◉</span>
+</footer>
+
+<script>
+const themeToggle=document.getElementById('themeToggle');
+const themeMenu=document.getElementById('themeMenu');
+themeToggle.addEventListener('click',()=>{
+  const isOpen=themeToggle.getAttribute('aria-expanded')==='true';
+  themeToggle.setAttribute('aria-expanded',String(!isOpen));
+  themeMenu.hidden=isOpen;
+});
+document.querySelectorAll('.theme-choice').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.body.dataset.theme=button.dataset.theme;
+    document.querySelectorAll('.theme-choice').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    themeMenu.hidden=true;
+    themeToggle.setAttribute('aria-expanded','false');
+  });
+});
+document.addEventListener('click',event=>{
+  if(!event.target.closest('.theme-control')){
+    themeMenu.hidden=true;
+    themeToggle.setAttribute('aria-expanded','false');
+  }
+});
+function searchTopics(){
+  const term=document.getElementById('searchInput').value.trim().toLocaleLowerCase();
+  document.querySelectorAll('.category').forEach(card=>{
+    card.hidden=!!term&&!card.dataset.search.toLocaleLowerCase().includes(term);
+  });
+  document.getElementById('categories').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
