@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ज्ञान संसार | Gyan Sansar</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f6fc;
+    color: #222;
+}
+
+header {
+    background: #0756a3;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 35px;
+}
+
+nav {
+    background: #02366b;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(120deg,#0878d1,#42b5e8);
+    color: white;
+}
+
+.hero h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.container {
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.container h2 {
+    color: #0756a3;
+    margin-bottom: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ccc;
+}
+
+.card h3 {
+    color: #0878d1;
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+button {
+    background: #0878d1;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+footer {
+    background: #02366b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 ज्ञान संसार</h1>
+    <p>Gyan Sansar - शिक्षा नै उज्ज्वल भविष्यको आधार</p>
+</header>
+
+<nav>
+    <a href="#home">गृहपृष्ठ</a>
+    <a href="#school">विद्यालय शिक्षा</a>
+    <a href="#skill">आधारभूत सीप</a>
+    <a href="#about">हाम्रो बारेमा</a>
+</nav>
+
+<section class="hero" id="home">
+    <h2>ज्ञान संसारमा तपाईंलाई स्वागत छ</h2>
+    <p>सिकौँ, बुझौँ र आफ्नो भविष्य उज्ज्वल बनाऔँ।</p>
+</section>
+
+<section class="container" id="school">
+    <h2>🏫 विद्यालय शिक्षा</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>नेपाली भाषा</h3>
+            <p>नेपाली व्याकरण, निबन्ध, कथा र साहित्य अध्ययन।</p>
+            <button onclick="alert('नेपाली पाठ्य सामग्री चाँडै उपलब्ध हुनेछ।')">
+            पढ्नुहोस्
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>अंग्रेजी भाषा</h3>
+            <p>Grammar, Vocabulary, Reading र Writing सिकौँ।</p>
+            <button onclick="alert('English सामग्री चाँडै उपलब्ध हुनेछ।')">
+            पढ्नुहोस्
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>गणित</h3>
+            <p>जोड, घटाउ, गुणन, भाग र गणितीय समस्या समाधान।</p>
+            <button onclick="alert('गणित सामग्री चाँडै उपलब्ध हुनेछ।')">
+            पढ्नुहोस्
+            </button>
+        </div>
+
+        <div class="card">
+            <h3>विज्ञान</h3>
+            <p>विज्ञानका आधारभूत सिद्धान्त र प्रयोगात्मक ज्ञान।</p>
+            <button onclick="alert('विज्ञान सामग्री चाँडै उपलब्ध हुनेछ।')">
+            पढ्नुहोस्
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<section class="container" id="skill">
+    <h2>💻 आधारभूत सीप</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>कम्प्युटर सीप</h3>
+            <p>कम्प्युटरको परिचय, टाइपिङ र इन्टरनेट ज्ञान।</p>
+        </div>
+
+        <div class="card">
+            <h3>सञ्चार सीप</h3>
+            <p>बोल्ने, सुन्ने र आफ्नो विचार व्यक्त गर्ने सीप।</p>
+        </div>
+
+        <div class="card">
+            <h3>जीवन उपयोगी सीप</h3>
+            <p>समस्या समाधान, निर्णय क्षमता र सहकार्य।</p>
+        </div>
+
+        <div class="card">
+            <h3>डिजिटल सीप</h3>
+            <p>अनलाइन शिक्षा र डिजिटल प्रविधिको प्रयोग।</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="container" id="about">
+    <h2>हाम्रो बारेमा</h2>
+    <p>
+    ज्ञान संसार विद्यार्थीहरूका लागि विद्यालय शिक्षा,
+    आधारभूत सीप तथा उपयोगी शैक्षिक सामग्री उपलब्ध गराउने
+    उद्देश्यले बनाइएको शैक्षिक वेबसाइट हो।
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 Gyan Sansar. All Rights Reserved.</p>
+    <p>शिक्षा नै जीवनको ज्योति हो।</p>
+</footer>
+
+</body>
+</html>
